@@ -111,7 +111,7 @@ export function AchievementsSection({ onNavigate }: AchievementsSectionProps) {
               </div>
 
               {/* Metallic Silver Trophy Illustration */}
-              <div className="flex items-center justify-center lg:col-span-4">
+              <div className="flex items-center justify-center max-sm:hidden lg:col-span-4">
                 <div className="relative flex h-36 w-36 items-center justify-center rounded-full border border-silver/25 bg-gradient-to-b from-surface-elevated/70 to-background sm:h-64 sm:w-64">
                   <svg
                     viewBox="0 0 160 160"
