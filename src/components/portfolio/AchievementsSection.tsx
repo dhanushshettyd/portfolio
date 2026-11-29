@@ -43,16 +43,16 @@ export function AchievementsSection({ onNavigate }: AchievementsSectionProps) {
   }, []);
 
   return (
-    <section id="achievements" ref={sectionRef} className="relative bg-background py-24 sm:py-32">
+    <section id="achievements" ref={sectionRef} className="relative bg-background py-16 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-medium uppercase tracking-[0.26em] text-muted-foreground">
             04 / Recognition
           </p>
-          <h2 className="mt-3 text-4xl font-bold tracking-[-0.03em] text-foreground sm:text-5xl">
+          <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-5xl">
             Milestones &amp; Recognition.
           </h2>
-          <p className="mt-4 text-base font-light text-text-secondary">
+          <p className="mt-4 text-sm font-light text-text-secondary sm:text-base">
             Every achievement represents an opportunity to learn, build and grow.
           </p>
         </div>
@@ -60,33 +60,33 @@ export function AchievementsSection({ onNavigate }: AchievementsSectionProps) {
         {/* Featured Winning Award */}
         <div
           data-achievement-reveal
-          className="animated-silver-frame mt-14 rounded-[2rem] p-[1px] silver-glow"
+          className="animated-silver-frame mt-8 rounded-[2rem] p-[1px] silver-glow sm:mt-14"
         >
-          <div className="relative overflow-hidden rounded-[calc(2rem-1px)] bg-background p-8 sm:p-12">
-            <div className="grid items-center gap-10 lg:grid-cols-12">
+          <div className="relative overflow-hidden rounded-[calc(2rem-1px)] bg-background p-5 sm:p-12">
+            <div className="grid items-center gap-6 sm:gap-10 lg:grid-cols-12">
               <div className="lg:col-span-8">
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-foreground px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-primary-foreground">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-foreground px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-primary-foreground sm:px-3.5 sm:text-[11px] sm:tracking-[0.18em]">
                     <Sparkle size={12} weight="fill" />
                     {FEATURED_ACHIEVEMENT.tier}
                   </span>
-                  <span className="rounded-full border border-border bg-card px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-silver">
+                  <span className="rounded-full border border-border bg-card px-3 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-silver sm:px-3.5 sm:text-[11px] sm:tracking-[0.18em]">
                     {FEATURED_ACHIEVEMENT.format}
                   </span>
                 </div>
 
-                <p className="mt-6 text-xs font-medium uppercase tracking-[0.26em] text-silver">
+                <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.2em] text-silver sm:mt-6 sm:text-xs sm:tracking-[0.26em]">
                   {FEATURED_ACHIEVEMENT.event}
                 </p>
-                <h3 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-5xl">
+                <h3 className="mt-2 text-2xl font-bold tracking-[-0.03em] text-foreground sm:text-5xl">
                   {FEATURED_ACHIEVEMENT.award}
                 </h3>
-                <p className="mt-4 max-w-2xl text-base leading-relaxed font-light text-text-secondary">
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed font-light text-text-secondary sm:mt-4 sm:text-base">
                   Awarded for <span className="font-medium text-foreground">{FEATURED_ACHIEVEMENT.project}</span> —{" "}
                   {FEATURED_ACHIEVEMENT.recognition}.
                 </p>
 
-                <div className="mt-8 flex flex-wrap gap-6 border-t border-border/80 pt-6 text-xs text-silver">
+                <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 border-t border-border/80 pt-4 text-xs text-silver sm:mt-8 sm:gap-6 sm:pt-6">
                   <div className="flex items-center gap-2">
                     <MapPin size={16} weight="light" className="text-muted-foreground" />
                     <span>{FEATURED_ACHIEVEMENT.organizer}</span>
@@ -97,11 +97,11 @@ export function AchievementsSection({ onNavigate }: AchievementsSectionProps) {
                   </div>
                 </div>
 
-                <div className="mt-8">
+                <div className="mt-5 sm:mt-8">
                   <button
                     type="button"
                     onClick={() => onNavigate("certifications")}
-                    className="inline-flex items-center gap-2 rounded-full border border-silver/45 bg-card px-5 py-2.5 text-xs font-medium text-foreground transition-all hover:border-silver hover:bg-surface-elevated"
+                    className="inline-flex items-center gap-2 rounded-full border border-silver/45 bg-card px-4 py-2 text-[11px] font-medium text-foreground transition-all hover:border-silver hover:bg-surface-elevated sm:px-5 sm:py-2.5 sm:text-xs"
                   >
                     <Certificate size={15} weight="light" />
                     View Credentials Gallery
@@ -112,10 +112,10 @@ export function AchievementsSection({ onNavigate }: AchievementsSectionProps) {
 
               {/* Metallic Silver Trophy Illustration */}
               <div className="flex items-center justify-center lg:col-span-4">
-                <div className="relative flex h-56 w-56 items-center justify-center rounded-full border border-silver/25 bg-gradient-to-b from-surface-elevated/70 to-background sm:h-64 sm:w-64">
+                <div className="relative flex h-36 w-36 items-center justify-center rounded-full border border-silver/25 bg-gradient-to-b from-surface-elevated/70 to-background sm:h-64 sm:w-64">
                   <svg
                     viewBox="0 0 160 160"
-                    className="h-36 w-36"
+                    className="h-24 w-24 sm:h-36 sm:w-36"
                     fill="none"
                     aria-label="Metallic silver trophy illustration"
                   >
@@ -157,35 +157,38 @@ export function AchievementsSection({ onNavigate }: AchievementsSectionProps) {
         </div>
 
         {/* Participation & Appreciation Recognition */}
-        <div className="mt-14">
+        <div className="mt-10 sm:mt-14">
           <p
             data-achievement-reveal
-            className="text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground"
+            className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground sm:text-xs sm:tracking-[0.22em]"
           >
             Appreciation &amp; Participation Certificates
           </p>
 
-          <div className="mt-6 grid gap-5 md:grid-cols-3">
+          {/* Phones: 2 per row (a lone last card spans the full row). md and up: original 3 columns. */}
+          <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-3 sm:mt-6 sm:gap-5 md:grid-cols-3">
             {OTHER_ACHIEVEMENTS.map((item) => (
               <article
                 key={item.title}
                 data-achievement-reveal
-                className="glass-panel rounded-3xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-silver/50"
+                className="glass-panel rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1 hover:border-silver/50 sm:rounded-3xl sm:p-6"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-2xl font-bold tracking-tight text-silver/40 tabular-nums">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xl font-bold tracking-tight text-silver/40 tabular-nums sm:text-2xl">
                     {item.number}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-secondary px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-text-secondary">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-border bg-surface-secondary px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.12em] text-text-secondary sm:gap-1.5 sm:px-3 sm:py-1 sm:text-[10px] sm:tracking-[0.16em]">
                     <Medal size={13} weight="light" className="text-silver" />
                     {item.tier}
                   </span>
                 </div>
-                <h3 className="mt-5 text-lg font-medium tracking-tight text-foreground">
+                <h3 className="mt-3 text-sm font-medium tracking-tight text-foreground sm:mt-5 sm:text-lg">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-xs font-light text-text-secondary">{item.organizer}</p>
-                <p className="mt-4 border-t border-border/60 pt-3 text-[11px] font-light tracking-wide text-muted-foreground">
+                <p className="mt-1.5 text-[11px] font-light text-text-secondary sm:mt-2 sm:text-xs">
+                  {item.organizer}
+                </p>
+                <p className="mt-3 border-t border-border/60 pt-2 text-[10px] font-light tracking-wide text-muted-foreground sm:mt-4 sm:pt-3 sm:text-[11px]">
                   {item.date}
                 </p>
               </article>

@@ -11,6 +11,10 @@ const ICON_MAP = {
   compass: Compass,
 } as const;
 
+/*
+ * Every `max-sm:` class below applies ONLY below 640px (real phones).
+ * Tablets, laptops and desktops keep the original layout untouched.
+ */
 export function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
@@ -47,26 +51,31 @@ export function AboutSection() {
   };
 
   return (
-    <section id="about" ref={sectionRef} className="relative bg-surface-secondary py-24 sm:py-32">
+    <section
+      id="about"
+      ref={sectionRef}
+      className="relative bg-surface-secondary py-24 max-sm:py-16 sm:py-32"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div data-about-reveal className="mb-14">
+        <div data-about-reveal className="mb-14 max-sm:mb-8">
           <p className="text-xs font-medium uppercase tracking-[0.26em] text-muted-foreground">
             01 / About Me
           </p>
-          <h2 className="mt-3 text-4xl font-bold tracking-[-0.03em] text-foreground sm:text-5xl">
+          <h2 className="mt-3 text-4xl font-bold tracking-[-0.03em] text-foreground max-sm:text-3xl sm:text-5xl">
             Beyond the Code.
           </h2>
         </div>
 
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <div data-about-reveal className="lg:col-span-5">
+        {/* Phones: small photo on the left, text on the right, info cards full width below */}
+        <div className="grid items-center gap-12 max-sm:grid-cols-[34%_1fr] max-sm:items-start max-sm:gap-3 lg:grid-cols-12 lg:gap-16">
+          <div data-about-reveal className="max-sm:min-w-0 lg:col-span-5">
             <div
               onPointerMove={handlePointerMove}
               onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
               style={{
                 transform: `perspective(900px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
               }}
-              className="group relative mx-auto aspect-[4/5] max-w-md overflow-hidden rounded-3xl border border-silver/30 bg-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-silver/70 hover:shadow-[0_0_55px_-12px_oklch(1_0_0_/_26%)]"
+              className="group relative mx-auto aspect-[4/5] max-w-md overflow-hidden rounded-3xl border border-silver/30 bg-card transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-silver/70 hover:shadow-[0_0_55px_-12px_oklch(1_0_0_/_26%)] max-sm:rounded-xl"
             >
               <img
                 src={PORTFOLIO_CONFIG.profileImageUrl}
@@ -77,42 +86,45 @@ export function AboutSection() {
             </div>
           </div>
 
-          <div data-about-reveal className="lg:col-span-7">
-            <h3 className="text-2xl font-medium tracking-[-0.02em] text-foreground sm:text-3xl">
-              Hello, I&apos;m Dhanush Shetty. D
-            </h3>
+          {/* max-sm:contents lets the text and the info cards become direct grid items on phones */}
+          <div data-about-reveal className="max-sm:contents lg:col-span-7">
+            <div className="max-sm:min-w-0">
+              <h3 className="text-2xl font-medium tracking-[-0.02em] text-foreground max-sm:text-base sm:text-3xl">
+                Hello, I&apos;m Dhanush Shetty. D
+              </h3>
 
-            <div className="mt-6 space-y-4 text-base leading-relaxed font-light text-text-secondary">
-              <p>
-                I&apos;m a Computer and Communication Engineering student at KS Institute of
-                Technology, Bengaluru. I&apos;m passionate about software development, artificial
-                intelligence, cybersecurity and physical computing.
-              </p>
-              <p>
-                I enjoy transforming ideas into practical solutions, participating in hackathons
-                and building projects that combine software with hardware.
-              </p>
-              <p>
-                My goal is to continuously improve my technical and communication skills while
-                developing innovative products and real-world solutions.
-              </p>
+              <div className="mt-6 space-y-4 text-base leading-relaxed font-light text-text-secondary max-sm:mt-2 max-sm:space-y-2 max-sm:text-[11px] max-sm:leading-snug">
+                <p>
+                  I&apos;m a Computer and Communication Engineering student at KS Institute of
+                  Technology, Bengaluru. I&apos;m passionate about software development, artificial
+                  intelligence, cybersecurity and physical computing.
+                </p>
+                <p>
+                  I enjoy transforming ideas into practical solutions, participating in hackathons
+                  and building projects that combine software with hardware.
+                </p>
+                <p>
+                  My goal is to continuously improve my technical and communication skills while
+                  developing innovative products and real-world solutions.
+                </p>
+              </div>
             </div>
 
-            <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 max-sm:col-span-2 max-sm:mt-3 max-sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] max-sm:gap-2">
               {ABOUT_INFO_CARDS.map((card) => {
                 const Icon = ICON_MAP[card.icon];
                 return (
                   <div
                     key={card.label}
-                    className="glass-panel rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-silver/50"
+                    className="glass-panel rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-silver/50 max-sm:p-3"
                   >
-                    <div className="flex items-center gap-2.5 text-muted-foreground">
+                    <div className="flex items-center gap-2.5 text-muted-foreground max-sm:gap-1.5">
                       <Icon size={18} weight="light" className="text-silver" />
-                      <span className="text-[11px] font-medium uppercase tracking-[0.2em]">
+                      <span className="text-[11px] font-medium uppercase tracking-[0.2em] max-sm:text-[9px] max-sm:tracking-[0.12em]">
                         {card.label}
                       </span>
                     </div>
-                    <p className="mt-2.5 text-sm leading-snug font-medium text-foreground">
+                    <p className="mt-2.5 text-sm leading-snug font-medium text-foreground max-sm:mt-1.5 max-sm:text-xs">
                       {card.value}
                     </p>
                   </div>

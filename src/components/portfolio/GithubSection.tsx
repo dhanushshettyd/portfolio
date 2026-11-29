@@ -33,6 +33,7 @@ function groupIntoWeeks(days: GithubContributionDayDTO[]): GithubContributionDay
 
 export function GithubSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const heatmapRef = useRef<HTMLDivElement>(null);
   const [hoveredDay, setHoveredDay] = useState<GithubContributionDayDTO | null>(null);
 
   const { data, isPending, isError, refetch } = useQuery({
@@ -72,18 +73,25 @@ export function GithubSection() {
   const weeks = contributions ? groupIntoWeeks(contributions.days) : [];
   const hasFailure = isError || (data && !data.ok);
 
+  // On phones the heatmap scrolls inside its card; start at the most recent weeks.
+  // (On wide screens nothing overflows, so this has no visible effect.)
+  useEffect(() => {
+    const el = heatmapRef.current;
+    if (el) el.scrollLeft = el.scrollWidth;
+  }, [weeks.length]);
+
   return (
-    <section id="github" ref={sectionRef} className="relative bg-background py-24 sm:py-32">
+    <section id="github" ref={sectionRef} className="relative bg-background py-16 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
           data-github-reveal
-          className="flex flex-col justify-between gap-6 md:flex-row md:items-end"
+          className="flex flex-col justify-between gap-5 sm:gap-6 md:flex-row md:items-end"
         >
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.26em] text-muted-foreground">
               06 / Open Source &amp; Activity
             </p>
-            <h2 className="mt-3 text-4xl font-bold tracking-[-0.03em] text-foreground sm:text-5xl">
+            <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-5xl">
               Code. Commit. Create.
             </h2>
           </div>
@@ -91,7 +99,7 @@ export function GithubSection() {
             href={PORTFOLIO_CONFIG.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 self-start rounded-full border border-silver/45 bg-card px-5 py-2.5 text-xs font-medium text-foreground transition-all hover:scale-[1.02] hover:border-silver hover:bg-surface-elevated md:self-auto"
+            className="inline-flex items-center gap-2 self-start rounded-full border border-silver/45 bg-card px-4 py-2 text-[11px] font-medium text-foreground transition-all hover:scale-[1.02] hover:border-silver hover:bg-surface-elevated sm:px-5 sm:py-2.5 sm:text-xs md:self-auto"
           >
             <GithubLogo size={16} weight="light" />
             View GitHub Profile
@@ -100,12 +108,12 @@ export function GithubSection() {
         </div>
 
         {isPending ? (
-          <div className="mt-12 grid gap-6 lg:grid-cols-12">
-            <div className="glass-panel h-48 animate-pulse rounded-3xl lg:col-span-4" />
-            <div className="glass-panel h-48 animate-pulse rounded-3xl lg:col-span-8" />
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-6 lg:grid-cols-12">
+            <div className="glass-panel h-40 animate-pulse rounded-3xl sm:h-48 lg:col-span-4" />
+            <div className="glass-panel h-40 animate-pulse rounded-3xl sm:h-48 lg:col-span-8" />
           </div>
         ) : hasFailure ? (
-          <div className="glass-panel mt-12 flex flex-col items-center justify-between gap-4 rounded-3xl p-8 text-center sm:flex-row sm:text-left">
+          <div className="glass-panel mt-8 flex flex-col items-center justify-between gap-4 rounded-3xl p-5 text-center sm:mt-12 sm:p-8 sm:flex-row sm:text-left">
             <div className="flex items-center gap-4">
               <WarningCircle size={28} weight="light" className="shrink-0 text-silver" />
               <div>
@@ -129,30 +137,34 @@ export function GithubSection() {
           </div>
         ) : (
           <>
-            <div data-github-reveal className="mt-12 grid gap-6 lg:grid-cols-12">
+            {/* grid-cols-1 + min-w-0 stop wide content (the heatmap) from stretching the card past the screen */}
+            <div
+              data-github-reveal
+              className="mt-8 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-6 lg:grid-cols-12"
+            >
               {/* Profile & Live Metrics */}
-              <div className="glass-panel flex flex-col justify-between rounded-3xl p-7 lg:col-span-4">
+              <div className="glass-panel flex min-w-0 flex-col justify-between rounded-3xl p-5 sm:p-7 lg:col-span-4">
                 <div className="flex items-center gap-4">
                   {profile?.avatarUrl && (
                     <img
                       src={profile.avatarUrl}
                       alt={`${profile.login} GitHub avatar`}
-                      className="h-16 w-16 rounded-2xl border border-silver/35 object-cover grayscale"
+                      className="h-14 w-14 rounded-2xl border border-silver/35 object-cover grayscale sm:h-16 sm:w-16"
                     />
                   )}
-                  <div>
-                    <h3 className="text-lg font-semibold text-foreground">
+                  <div className="min-w-0">
+                    <h3 className="truncate text-base font-semibold text-foreground sm:text-lg">
                       {profile?.name ?? profile?.login ?? PORTFOLIO_CONFIG.githubUsername}
                     </h3>
-                    <p className="text-xs font-light text-muted-foreground">
+                    <p className="truncate text-xs font-light text-muted-foreground">
                       @{profile?.login ?? PORTFOLIO_CONFIG.githubUsername}
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-8 grid grid-cols-3 gap-3 border-t border-border/80 pt-6">
+                <div className="mt-5 grid grid-cols-3 gap-3 border-t border-border/80 pt-4 sm:mt-8 sm:pt-6">
                   <div>
-                    <p className="text-2xl font-bold tabular-nums text-foreground">
+                    <p className="text-xl font-bold tabular-nums text-foreground sm:text-2xl">
                       {profile?.publicRepos ?? 0}
                     </p>
                     <p className="mt-1 flex items-center gap-1 text-[11px] font-light text-muted-foreground">
@@ -161,7 +173,7 @@ export function GithubSection() {
                     </p>
                   </div>
                   <div>
-                    <p className="text-2xl font-bold tabular-nums text-foreground">
+                    <p className="text-xl font-bold tabular-nums text-foreground sm:text-2xl">
                       {profile?.followers ?? 0}
                     </p>
                     <p className="mt-1 flex items-center gap-1 text-[11px] font-light text-muted-foreground">
@@ -170,7 +182,7 @@ export function GithubSection() {
                     </p>
                   </div>
                   <div>
-                    <p className="text-2xl font-bold tabular-nums text-foreground">
+                    <p className="text-xl font-bold tabular-nums text-foreground sm:text-2xl">
                       {contributions ? contributions.totalLastYear : "—"}
                     </p>
                     <p className="mt-1 text-[11px] font-light text-muted-foreground">
@@ -181,7 +193,7 @@ export function GithubSection() {
               </div>
 
               {/* Monochrome Contribution Graph */}
-              <div className="glass-panel flex flex-col justify-between rounded-3xl p-7 lg:col-span-8">
+              <div className="glass-panel flex min-w-0 flex-col justify-between rounded-3xl p-5 sm:p-7 lg:col-span-8">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 className="text-sm font-medium text-foreground">
@@ -208,7 +220,7 @@ export function GithubSection() {
                 </div>
 
                 {weeks.length > 0 ? (
-                  <div className="mt-6 overflow-x-auto pb-1">
+                  <div ref={heatmapRef} className="mt-4 max-w-full overflow-x-auto pb-1 sm:mt-6">
                     <div className="inline-flex gap-[3px]">
                       {weeks.map((week, wIdx) => (
                         <div key={wIdx} className="flex flex-col gap-[3px]">
@@ -234,19 +246,22 @@ export function GithubSection() {
               </div>
             </div>
 
-            {/* Featured Public Repositories */}
-            <div data-github-reveal className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {/* Featured Public Repositories: 2 per row on phones, original 2 / 3 columns from md up */}
+            <div
+              data-github-reveal
+              className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-3 sm:mt-8 sm:gap-4 md:grid-cols-2 lg:grid-cols-3"
+            >
               {repos.map((repo) => (
                 <a
                   key={repo.id}
                   href={repo.htmlUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="glass-panel group flex flex-col justify-between rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-silver/60"
+                  className="glass-panel group flex min-w-0 flex-col justify-between rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1 hover:border-silver/60 sm:p-6"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <h3 className="truncate text-base font-medium text-foreground group-hover:text-silver">
+                    <div className="flex items-center justify-between gap-2 sm:gap-3">
+                      <h3 className="truncate text-sm font-medium text-foreground group-hover:text-silver sm:text-base">
                         {repo.name}
                       </h3>
                       <ArrowUpRight
@@ -255,12 +270,12 @@ export function GithubSection() {
                         className="shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
                       />
                     </div>
-                    <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed font-light text-text-secondary">
+                    <p className="mt-2 line-clamp-3 text-[11px] leading-relaxed font-light text-text-secondary sm:mt-2.5 sm:text-xs">
                       {repo.description ?? "Public repository on GitHub."}
                     </p>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-border/60 pt-3.5 text-[11px] text-muted-foreground">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border/60 pt-3 text-[10px] text-muted-foreground sm:mt-5 sm:pt-3.5 sm:text-[11px]">
                     <span className="inline-flex items-center gap-1.5 text-silver">
                       <span className="h-2 w-2 rounded-full bg-silver/80" />
                       {repo.language ?? "Repository"}
