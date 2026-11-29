@@ -243,3 +243,9 @@
     animation: none;
   }
 }
+@media (max-width: 767px) {
+  main > section:not(:first-child),
+  footer {
+    zoom: 0.75;
+  }
+}
