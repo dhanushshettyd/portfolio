@@ -37,6 +37,9 @@ const CERT_FILES: Record<string, string> = {
   "nexora-techsprint-2k26": "/images/certificates/nexora-techsprint.pdf",
 };
 
+// Each PDF has a PNG with the same name in the same folder
+const toImage = (pdf: string) => pdf.replace(/\.pdf$/, ".png");
+
 const HACKERRANK_PROFILE_URL = "https://www.hackerrank.com/profile/dhanushshettyd15";
 
 export function CertificationsSection() {
@@ -134,21 +137,21 @@ export function CertificationsSection() {
               className="glass-panel group flex flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:border-silver/60"
             >
               <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-border bg-background">
+                {/* Fallback shown underneath if the image is missing or still loading */}
                 <div className="monochrome-grain flex h-full w-full flex-col items-center justify-center p-3 text-center sm:p-5">
                   <Certificate size={32} weight="light" className="text-silver/80" />
                   <p className="mt-2 text-[9px] font-medium uppercase tracking-[0.12em] text-silver sm:mt-3 sm:text-[11px] sm:tracking-[0.16em]">
-                    PDF Certificate
+                    Certificate
                   </p>
                 </div>
 
-                {/* Live PDF preview only on md+ (phones can't render PDFs inside an iframe) */}
+                {/* Image preview on every screen size (works on phones, lighter than PDF iframes) */}
                 {CERT_FILES[cert.id] && (
-                  <iframe
-                    src={`${CERT_FILES[cert.id]}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`}
-                    title={`${cert.title} preview`}
+                  <img
+                    src={toImage(CERT_FILES[cert.id])}
+                    alt={`${cert.title} certificate preview`}
                     loading="lazy"
-                    tabIndex={-1}
-                    className="pointer-events-none absolute inset-0 hidden h-full w-full border-0 bg-white md:block"
+                    className="absolute inset-0 h-full w-full bg-white object-contain"
                   />
                 )}
 
@@ -284,10 +287,10 @@ export function CertificationsSection() {
               </div>
             </div>
 
-            <div className="flex-1 bg-background p-3 sm:p-4">
+            <div className="flex-1 overflow-y-auto bg-background p-3 sm:p-4">
               {activeFile ? (
                 <>
-                  {/* md+: embedded PDF viewer (unchanged behaviour) */}
+                  {/* md+: embedded PDF viewer with zoom */}
                   <iframe
                     key={`${activeCert.id}-${zoom}`}
                     src={
@@ -298,19 +301,24 @@ export function CertificationsSection() {
                     title={`${activeCert.title} certificate`}
                     className="hidden h-[72vh] w-full rounded-xl border border-border bg-white md:block"
                   />
-                  {/* Phones: open the PDF in the browser's own viewer */}
-                  <a
-                    href={activeFile}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mx-auto flex max-w-sm flex-col items-center rounded-2xl border border-border bg-card/70 p-8 text-center md:hidden"
-                  >
-                    <Certificate size={40} weight="light" className="text-silver" />
-                    <span className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-foreground px-5 py-2 text-xs font-medium text-primary-foreground">
+
+                  {/* Phones: show the image, with a link to the full PDF */}
+                  <div className="md:hidden">
+                    <img
+                      src={toImage(activeFile)}
+                      alt={`${activeCert.title} certificate`}
+                      className="max-h-[60vh] w-full rounded-xl border border-border bg-white object-contain"
+                    />
+                    <a
+                      href={activeFile}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 flex items-center justify-center gap-1.5 rounded-full bg-foreground px-5 py-2 text-xs font-medium text-primary-foreground"
+                    >
                       <ArrowUpRight size={14} weight="light" />
-                      Open Certificate PDF
-                    </span>
-                  </a>
+                      Open full PDF
+                    </a>
+                  </div>
                 </>
               ) : (
                 <div className="mx-auto max-w-md rounded-2xl border border-dashed border-border bg-card/70 p-10 text-center">
