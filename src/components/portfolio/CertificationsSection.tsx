@@ -90,7 +90,7 @@ export function CertificationsSection() {
   };
 
   return (
-    <section id="certifications" ref={sectionRef} className="relative bg-surface-secondary py-24 sm:py-32">
+    <section id="certifications" ref={sectionRef} className="relative overflow-x-hidden bg-surface-secondary py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
@@ -128,13 +128,13 @@ export function CertificationsSection() {
           </div>
         </div>
 
-        {/* Phones: 2 compact cards per row. sm and up: original layout. */}
-        <div className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-3 sm:mt-12 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
+        {/* Phones: 2 equal columns. Tablets: 2. Laptops: 4. */}
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 lg:grid-cols-4">
           {filtered.map((cert) => (
             <article
               key={cert.id}
               data-cert-reveal
-              className="glass-panel group flex flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:border-silver/60"
+              className="glass-panel group flex min-w-0 flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:border-silver/60"
             >
               <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-border bg-background">
                 {/* Fallback shown underneath if the image is missing or still loading */}
@@ -145,13 +145,25 @@ export function CertificationsSection() {
                   </p>
                 </div>
 
-                {/* Image preview on every screen size (works on phones, lighter than PDF iframes) */}
+                {/* Laptops (md+): live PDF preview */}
+                {CERT_FILES[cert.id] && (
+                  <iframe
+                    src={`${CERT_FILES[cert.id]}#toolbar=0&navpanes=0&scrollbar=0&view=Fit&zoom=page-fit`}
+                    title={`${cert.title} preview`}
+                    loading="lazy"
+                    scrolling="no"
+                    tabIndex={-1}
+                    className="pointer-events-none absolute inset-0 hidden h-full w-full border-0 bg-white md:block"
+                  />
+                )}
+
+                {/* Phones: image preview (phones can't render PDFs in an iframe) */}
                 {CERT_FILES[cert.id] && (
                   <img
                     src={toImage(CERT_FILES[cert.id])}
                     alt={`${cert.title} certificate preview`}
                     loading="lazy"
-                    className="absolute inset-0 h-full w-full bg-white object-contain"
+                    className="absolute inset-0 h-full w-full bg-white object-contain object-center p-1 md:hidden"
                   />
                 )}
 
